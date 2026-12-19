@@ -21,5 +21,7 @@ test('Login Test', async ({ page }) => {
     console.log('Test Passed');
    
 
+    console.log('New Test Passed');
+
     console.log('Login Test Passed');
 });
