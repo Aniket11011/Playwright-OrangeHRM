@@ -13,5 +13,11 @@ test('Login Test', async ({ page }) => {
     await login.login(logindata.username, logindata.password);
 
     await admin.searchUser(logindata.username, logindata.empname);
+
+    console.log('Admin Test Passed');
+
+    console.log('Login Test Passed');
+
+    console.log('Test Passed');
    
 });
