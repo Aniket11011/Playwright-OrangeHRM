@@ -20,6 +20,12 @@ test('Login Test', async ({ page }) => {
     await myinfo.myinfo(empdata.firstname, empdata.middlename, empdata.lastname, empdata.empid, empdata.otherid);
 
     await page.waitForTimeout(3000);
+    console.log('Admin Test Passed');
+
+    console.log('Login Test Passed');
+
+    console.log('Test Passed');
+   
 
     console.log('New Test Passed');
 
