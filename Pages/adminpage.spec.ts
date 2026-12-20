@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class adminpage {
 
@@ -10,6 +10,7 @@ export class adminpage {
     readonly EMPname: Locator;
     readonly status: Locator;
     readonly searchbutton: Locator;
+    readonly title: Locator;
 
     constructor(page: Page) {
 
@@ -20,7 +21,8 @@ export class adminpage {
         this.EMPname = page.locator('input[placeholder="Type for hints..."]');
         this.status = page.locator('//label[normalize-space()="Status"]/parent::div/following-sibling::div');
         this.searchbutton = page.locator('.oxd-form-actions button[type="submit"]');
-
+        const pagetitle = page.getByText('System Users', { exact: true });
+        this.title = pagetitle;
     }
 
     // OrangeHRM dropdowns are custom divs (not <select>), so click then pick the option
@@ -37,6 +39,8 @@ export class adminpage {
         await this.EMPname.fill(empname);
         await this.selectDropdown(this.status, 'Enabled');
         await this.searchbutton.click();
+        await expect(this.title).toBeVisible();
+        console.log(`Admin Page Title ${await this.title.textContent()} is visible`);
 
     }
 }
