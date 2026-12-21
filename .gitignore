@@ -7,3 +7,5 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /testdata/logindata.json/
+/testdata/empdata.json/
+/.env
