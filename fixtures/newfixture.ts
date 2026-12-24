@@ -1,37 +1,44 @@
-import {test as base, expect, Page} from '@playwright/test';
-import { adminpage } from '../Pages/adminpage.spec';
-import { myinfopage } from '../Pages/Myinfo.spec';
-import { loginpage } from '../Pages/loginpage.spec';
+import {test as base, expect} from '@playwright/test';
+import { adminpage } from '../Pages/adminpage';
+import { myinfopage } from '../Pages/Myinfo';
+import { timepage } from '../Pages/Timepage';
 
 type Myfixture = {
 
-    loggedInpage: Page;
     admins: adminpage;
     myinfos: myinfopage;
+    timepages:timepage;
 
 }
 
 export const test = base.extend<Myfixture>({
 
-    loggedInpage: async({page},use)=>{
-
-        const logins = new loginpage(page);
-        await page.goto('/web/index.php/auth/login');
-        await logins.login(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+    // Session is already logged in via storageState (see tests/auth.setup.ts),
+    // so open the app's landing page before each test.
+    page: async ({page}, use)=>{
+        await page.goto('/web/index.php/dashboard/index');
+        // Fail fast with a clear message if the saved session is missing or expired
+        await expect(page, 'Not logged in: run the "setup" project first (tests/auth.setup.ts)').toHaveURL(/dashboard/);
         await use(page);
     },
 
-    admins:async ({loggedInpage},use)=>{
-        const admins = new adminpage(loggedInpage);
+    admins:async ({page},use)=>{
+        const admins = new adminpage(page);
         await use(admins);
     },
 
-    myinfos: async({loggedInpage},use)=>{
+    myinfos: async({page},use)=>{
 
-        const myinfos = new myinfopage(loggedInpage);
+        const myinfos = new myinfopage(page);
         await use(myinfos);
-    }
+    },
 
+    timepages: async({page}, use)=>{
+
+        const tmppage = new timepage(page)
+        await use(tmppage)
+
+    }
 
 })
 

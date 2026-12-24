@@ -11,8 +11,16 @@ test('Login Test', async ({ admins, myinfos }) => {
 
     console.log('New Test Passed');
     console.log('Login Test Passed');
-
     console.log('Login Test Passed');
 });
+
+test('Time Test', async({timepages})=>{
+
+    await timepages.empsearch(process.env.empname!)
+    // await expect(timepages.timesheetperiod).toHaveText('Timesheet Period')
+
+
+
+})
 
 
